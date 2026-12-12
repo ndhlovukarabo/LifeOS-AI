@@ -1,1324 +1,1253 @@
-/* =========================
-   GLOBAL RESET
-========================= */
+/* =====================================================
+   LifeOS AI - style.css
+   One stylesheet for every page.
 
-* {
+   Idea: an exercise book that has been taken seriously.
+   Ink outlines, a highlighter yellow for "done", and
+   the violet you already chose as the brand colour.
+   ===================================================== */
+
+/* -------------------------
+   1. TOKENS (change colours/fonts here only)
+------------------------- */
+
+:root {
+    --ink: #1d1840;
+    --violet: #6d28d9;
+    --violet-bright: #7c3aed;
+    --violet-tint: #ede7fb;
+    --paper: #f6f5fb;
+    --surface: #ffffff;
+    --line: #e1dcf1;
+    --field-border: #8f88b3;
+    --muted: #645e86;
+    --mark: #ffe15a;
+
+    --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --font-body: "Figtree", "Segoe UI", system-ui, sans-serif;
+
+    --radius-s: 8px;
+    --radius-m: 14px;
+    --radius-l: 22px;
+}
+
+
+/* -------------------------
+   2. BASE
+------------------------- */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
 }
 
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: #ffffff;
-    color: #1f2937;
+    font-family: var(--font-body);
+    background-color: var(--paper);
+    color: var(--ink);
+    line-height: 1.55;
     min-height: 100vh;
 }
 
-.header-container {
-    background-color: #ffffff;
-    padding: 20px;
-    text-align: center;
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    font-weight: 700;
+}
 
-    border-bottom: 1px solid #ffffff;
+button,
+input,
+textarea {
+    font: inherit;
+    color: inherit;
+}
 
-    margin-bottom: 20px;
+button {
+    cursor: pointer;
+}
 
-    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.1);
+[hidden] {
+    display: none !important;
+}
+
+:focus-visible {
+    outline: 3px solid var(--violet-bright);
+    outline-offset: 3px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -60px;
+    z-index: 200;
+    background: var(--ink);
+    color: #ffffff;
+    padding: 0.6rem 1rem;
+    border-radius: var(--radius-s);
+}
+
+.skip-link:focus {
+    top: 12px;
 }
 
 
-.navbar {
-    position: relative;
+/* -------------------------
+   3. BUTTONS
+------------------------- */
 
-    display: flex;
-
-    justify-content: space-between;
+/* Primary: violet with an ink outline and a hard shadow */
+.get-started-btn,
+.create-btn,
+.add-task,
+.add-goal-btn,
+.form-container .submit {
+    display: inline-flex;
     align-items: center;
-
-    flex-wrap: wrap;
-
-    margin: 20px 0;
+    justify-content: center;
+    gap: 0.5rem;
+    background-color: var(--violet);
+    color: #ffffff;
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-s);
+    padding: 0.7rem 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    box-shadow: 3px 3px 0 var(--ink);
+    transition: transform 0.12s ease, box-shadow 0.12s ease;
 }
 
+.get-started-btn:hover,
+.create-btn:hover,
+.add-task:hover,
+.add-goal-btn:hover,
+.form-container .submit:hover {
+    transform: translate(-1px, -1px);
+    box-shadow: 4px 4px 0 var(--ink);
+}
+
+.get-started-btn:active,
+.create-btn:active,
+.add-task:active,
+.add-goal-btn:active,
+.form-container .submit:active {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0 var(--ink);
+}
+
+.form-container .submit {
+    align-self: flex-start;
+}
+
+/* Secondary: white with an ink outline */
+.learn-more-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-s);
+    padding: 0.7rem 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.learn-more-btn:hover {
+    background-color: var(--violet-tint);
+}
+
+
+/* -------------------------
+   4. PROGRESS BAR (shared: goals, tasks, landing preview)
+   Set the amount with style="--value: 70%"
+------------------------- */
+
+.progress-bar {
+    width: 100%;
+    height: 16px;
+    background-color: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.progress-fill {
+    width: var(--value, 0%);
+    height: 100%;
+    background-color: var(--mark);
+    box-shadow: inset -2px 0 0 var(--ink);
+    transition: width 0.35s ease;
+    animation: grow 0.8s ease-out;
+}
+
+@keyframes grow {
+    from {
+        width: 0;
+    }
+}
+
+
+/* =====================================================
+   5. LANDING PAGE (index.html)
+===================================================== */
+
+.header-container {
+    background-color: var(--surface);
+    border-bottom: 1px solid var(--line);
+    padding: 0 clamp(20px, 5vw, 64px);
+}
+
+.nav-menu {
+    display: flex;
+    flex: 1;
+    align-items: center;
+    justify-content: space-between;
+    gap: 32px;
+}
 
 .logo {
-    display: flex;
-
-    font-size: 2rem;
-
-    font-weight: bold;
-
-    color: #7C3AED;
-
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: var(--violet);
     text-decoration: none;
-
-    margin-right: 20px;
 }
-
 
 .navlinks {
     display: flex;
-
     align-items: center;
-
+    gap: 32px;
     list-style: none;
-
-    gap: 30px;
 }
 
-
-.navlinks a {
+.navlinks a,
+.create-account a {
+    color: var(--ink);
+    font-weight: 500;
     text-decoration: none;
-
-    color: black;
-
-    text-align: center;
 }
 
-
-.navlinks a:hover {
-    color: #7C3AED;
-
-    transition: all 0.3s ease-in-out;
+.navlinks a:hover,
+.create-account a:not(.create-btn):hover {
+    color: var(--violet);
+    text-decoration: underline;
+    text-underline-offset: 6px;
 }
-
 
 .create-account {
     display: flex;
-
-    justify-content: space-between;
     align-items: center;
-
-    gap: 20px;
+    gap: 22px;
 }
 
-
-.create-account a {
-    text-decoration: none;
-
-    color: black;
+.create-account a:not(.create-btn) {
+    font-weight: 600;
 }
-
-
-.create-account a:hover {
-    color: #7C3AED;
-
-    transition: all 0.3s ease-in-out;
-}
-
 
 .create-btn {
-    display: inline-block;
-
-    background-color: #6D28D9;
-
+    padding: 0.55rem 1.1rem;
     color: #ffffff !important;
-
-    border-radius: 5px;
-
-    padding: 10px 20px;
-
-    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
-}
-
-
-.create-btn:hover {
-    background-color: #7C3AED;
-
-    color: #ffffff !important;
-
-    transition: 0.3s ease;
 }
 
 .Hamburger {
     display: none;
-
-    font-size: 1.5rem;
-
-    cursor: pointer;
+    width: 44px;
+    height: 44px;
+    background: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-s);
+    font-size: 1.3rem;
+    line-height: 1;
 }
+
+/* Hero */
+
 .hero-section {
-
-    display: flex;
-
-    flex-direction: row;
-
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
     align-items: center;
-
-    gap: 50px;
-
-    padding: 60px 10%;
+    gap: clamp(32px, 6vw, 88px);
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: clamp(48px, 8vw, 104px) clamp(20px, 5vw, 64px);
 }
 
-
-.hero-content,
-.hero-visual {
-    flex: 1;
+.hero-content h1 {
+    font-size: clamp(2.4rem, 5.4vw, 4.2rem);
+    letter-spacing: -0.03em;
 }
-.hero-content {
 
-    display: flex;
-
-    flex-direction: column;
-
-    justify-content: center;
-
-    padding: 20px;
-}
-h1 {
-
-    font-size: 2.5rem;
-
-    margin-bottom: 15px;
-
-    font-weight: bold;
-
-    line-height: 1.2;
-}
-h1:hover {
-
-    color: #7C3AED;
-
-    transition: all 0.3s ease-in-out;
-}
 .hero-description p {
-
-    font-size: 1.1rem;
-
-    line-height: 1.5;
-
-    margin-bottom: 20px;
+    max-width: 34rem;
+    margin: 24px 0 32px;
+    font-size: 1.15rem;
+    color: var(--muted);
 }
+
 .buttons {
-
     display: flex;
-
-    flex-direction: row;
-
-    gap: 20px;
-
-    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 16px;
 }
-.get-started-btn {
-
-    display: inline-block;
-
-    background-color: #6D28D9;
-
-    color: #ffffff;
-
-    border: none;
-
-    border-radius: 5px;
-
-    padding: 10px 20px;
-
-    box-shadow: 0 2px 2px rgba(0, 0, 0, 0.3);
-
-    cursor: pointer;
-}
-
-
-
-
-.learn-more-btn {
-
-    display: inline-block;
-
-    background-color: #ffffff;
-
-    color: #6D28D9;
-
-    border: 2px solid #6D28D9;
-
-    border-radius: 5px;
-
-    padding: 10px 20px;
-
-    cursor: pointer;
-}
-
-
-
-
-.get-started-btn:hover,
-.learn-more-btn:hover {
-
-    background-color: #7C3AED;
-
-    color: #ffffff;
-
-    transition: 0.3s ease;
-}
-
-
-
 
 .hero-visual {
-
     display: flex;
-
     justify-content: center;
-
-    align-items: center;
 }
-
-
-
 
 .dashboard-img {
-
     width: 100%;
-
-    max-width: 500px;
-
-    min-height: 300px;
-
-    background-color: #F5F3FF;
-
-    padding: 30px;
-
-    border-radius: 15px;
-
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    max-width: 480px;
+    background-color: var(--surface);
+    border: 2px solid var(--ink);
+    border-radius: var(--radius-l);
+    padding: 32px;
+    box-shadow: 10px 10px 0 var(--violet);
 }
-
 
 .dashboard-img h2 {
-
-    margin-bottom: 15px;
-
-    font-size: 1.5rem;
+    font-size: 1.7rem;
+    margin-bottom: 6px;
 }
-
 
 .dashboard-img p {
+    color: var(--muted);
+}
 
-    font-size: 1rem;
+.mock {
+    display: grid;
+    gap: 14px;
+    margin-top: 28px;
+}
 
-    line-height: 1.5;
+.mock-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.mock-check {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--ink);
+    border-radius: 7px;
+    background: var(--surface);
+}
+
+.mock-row.done .mock-check {
+    background: var(--mark);
+}
+
+.mock-line {
+    width: var(--w, 60%);
+    height: 12px;
+    border-radius: 999px;
+    background: var(--violet-tint);
+}
+
+.mock .progress-bar {
+    margin-top: 10px;
 }
 
 
-@media screen and (max-width: 768px) {
-
-
-    /* NAVIGATION */
-
-    .navlinks {
-
-        display: none;
-
-        flex-direction: column;
-
-        position: absolute;
-
-        top: 100%;
-
-        left: 0;
-
-        width: 100%;
-
-        background: #ffffff;
-
-        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-
-        padding: 20px;
-
-        gap: 15px;
-
-        z-index: 10;
-    }
-
-
-    .navlinks.active {
-
-        display: flex;
-    }
-
-
-    .create-account {
-
-        display: none;
-    }
-
-
-    .Hamburger {
-
-        display: block;
-    }
-
-
-    /* HERO */
-
-    .hero-section {
-
-        flex-direction: column;
-
-        gap: 30px;
-
-        padding: 40px 20px;
-
-        align-items: stretch;
-    }
-
-
-    .hero-content,
-    .hero-visual {
-
-        width: 100%;
-
-        flex: none;
-    }
-
-
-    /* HEADING */
-
-    h1 {
-
-        font-size: 2rem;
-    }
-
-
-    /* DESCRIPTION */
-
-    .hero-description p {
-
-        font-size: 1rem;
-    }
-    .buttons {
-
-        flex-direction: column;
-
-        gap: 15px;
-
-        margin: 20px 0;
-    }
-
-
-    .get-started-btn,
-    .learn-more-btn {
-
-        width: 100%;
-    }
-
-
-    /* DASHBOARD */
-
-    .dashboard-img {
-
-        width: 100%;
-
-        max-width: 100%;
-
-        min-height: 250px;
-
-        padding: 25px;
-    }
-
-}
-
-/* =========================
-   RESET
-========================= */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
-
-/* =========================
-   BODY
-========================= */
-
-body {
-    font-family: Arial, Helvetica, sans-serif;
-
-    background-color: #f9fafb;
-
-    color: #1f2937;
-}
-
-
-/* =========================
-   DASHBOARD CONTAINER
-========================= */
+/* =====================================================
+   6. APP SHELL (sidebar + main) - layout.html
+===================================================== */
 
 .dashboard-container {
-
     display: flex;
-
     min-height: 100vh;
 }
-
-
-/* =========================
-   SIDEBAR
-========================= */
 
 .sidebar {
-
-    width: 250px;
-
-    min-height: 100vh;
-
-    background-color: #ffffff;
-
-    border-right: 1px solid #e5e7eb;
-
-    padding: 30px 20px;
-
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    flex: none;
+    width: 260px;
+    height: 100vh;
     display: flex;
-
     flex-direction: column;
+    padding: 28px 18px;
+    background-color: var(--ink);
+    color: #ffffff;
+    overflow-y: auto;
 }
-
-
-/* =========================
-   LOGO
-========================= */
 
 .sidebar-logo {
-
-    font-size: 2rem;
-
-    font-weight: bold;
-
-    color: #7C3AED;
-
-    margin-bottom: 40px;
-
-    padding-left: 10px;
+    margin: 0 0 36px 12px;
+    font-family: var(--font-display);
+    font-size: 1.7rem;
+    font-weight: 800;
+    color: #ffffff;
+    text-decoration: underline;
+    text-decoration-color: var(--mark);
+    text-decoration-thickness: 0.12em;
+    text-underline-offset: 0.2em;
+    align-self: flex-start;
 }
-
-
-/* =========================
-   SIDEBAR NAVIGATION
-========================= */
 
 .sidebar-nav {
-
     display: flex;
-
     flex-direction: column;
-
-    gap: 10px;
+    gap: 4px;
 }
 
-
-.sidebar-nav a {
-
+.sidebar-nav a,
+.sidebar-bottom a {
+    display: block;
+    padding: 0.7rem 0.9rem;
+    border-radius: var(--radius-s);
+    color: #c9c3ec;
+    font-weight: 500;
     text-decoration: none;
-
-    color: #4b5563;
-
-    padding: 12px 15px;
-
-    border-radius: 8px;
-
-    transition: 0.3s ease;
+    transition: background-color 0.15s ease, color 0.15s ease;
 }
 
-
-.sidebar-nav a:hover {
-
-    background-color: #f5f3ff;
-
-    color: #7C3AED;
+.sidebar-nav a:hover,
+.sidebar-bottom a:hover {
+    background-color: rgba(255, 255, 255, 0.09);
+    color: #ffffff;
 }
-
-
-/* =========================
-   ACTIVE LINK
-========================= */
 
 .sidebar-nav a.active {
-
-    background-color: #f5f3ff;
-
-    color: #7C3AED;
-
-    font-weight: bold;
+    background-color: var(--violet);
+    color: #ffffff;
+    font-weight: 700;
 }
-
-
-/* =========================
-   SIDEBAR BOTTOM
-========================= */
 
 .sidebar-bottom {
-
     margin-top: auto;
+    padding-top: 24px;
 }
-
-
-.sidebar-bottom a {
-
-    display: block;
-
-    text-decoration: none;
-
-    color: #4b5563;
-
-    padding: 12px 15px;
-
-    border-radius: 8px;
-}
-
-
-.sidebar-bottom a:hover {
-
-    background-color: #f5f3ff;
-
-    color: #7C3AED;
-}
-
-
-/* =========================
-   MAIN CONTENT
-========================= */
 
 .main-content {
-
     flex: 1;
+    min-width: 0;
+    max-width: 1180px;
+    padding: 40px clamp(20px, 4vw, 56px) 72px;
+}
 
-    padding: 30px 40px;
+.menu-toggle,
+.scrim {
+    display: none;
 }
 
 
-/* =========================
-   DASHBOARD HEADER
-========================= */
+/* =====================================================
+   7. DASHBOARD
+===================================================== */
 
 .dashboard-header {
-
     display: flex;
-
     justify-content: space-between;
-
     align-items: center;
-
+    gap: 20px;
     margin-bottom: 40px;
 }
 
-
 .dashboard-header h1 {
-
-    font-size: 2rem;
-
-    margin-bottom: 8px;
+    font-size: clamp(2rem, 4vw, 3rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
 }
-
 
 .dashboard-header p {
-
-    color: #6b7280;
-
-    font-size: 1rem;
+    color: var(--muted);
 }
-
-
-/* =========================
-   PROFILE AREA
-========================= */
 
 .profile-area {
-
     display: flex;
-
     align-items: center;
-
-    gap: 15px;
+    gap: 14px;
 }
-
 
 .notification {
-
     font-size: 1.2rem;
-
-    cursor: pointer;
 }
 
-
 .profile-name {
-
     font-weight: 600;
 }
 
-
 .profile-circle {
-
-    width: 40px;
-
-    height: 40px;
-
+    display: grid;
+    place-content: center;
+    width: 42px;
+    height: 42px;
+    border: 2px solid var(--ink);
     border-radius: 50%;
-
-    background-color: #7C3AED;
-
+    background-color: var(--violet);
     color: #ffffff;
-
-    display: flex;
-
-    justify-content: center;
-
-    align-items: center;
-
-    font-weight: bold;
+    font-weight: 700;
 }
-
-
-/* =========================
-   DASHBOARD CONTENT
-========================= */
 
 .dashboard-content {
-
-    background-color: #ffffff;
-
-    padding: 30px;
-
-    border-radius: 15px;
-
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-     display: flex;
-    flex-direction: column;
-    gap: 20px;
-
-
-}
-
-
-.dashboard-content h2 {
-
-    margin-bottom: 10px;
-    margin:10px 20px;
-}
-
-
-.dashboard-content p {
-
-    color: #6b7280;
-}
-.goals-btn{
-    display:inline-block;
-    background-color:#6D28D9;
-    color:#ffffff;
-    border:none;
-    border-radius:5px;
-    box-shadow: 0 2px rgba(0,0,0,0.3);
-    padding:10px 20px;
-    cursor:pointer;
-
-}
-.tasks-btn{
-
-    display: inline-block;
-
-    background-color: #ffffff;
-
-    color: #6D28D9;
-
-    border: 2px solid #6D28D9;
-
-    border-radius: 5px;
-
-    padding: 10px 20px;
-
-    cursor: pointer;
-}
-.buttons-container{
-    gap:30rem;
-}
-.goals-btn:hover,.tasks-btn:hover {
-  background-color:#7C3AED;
-  color:#ffffff;
-  transition:0.3s ease;
-
-}
-.dashboard-schedule-content{
-    width:100%;
-    min-height:200px;
-    background-color:#f5f3ff;
-    border: 2px solid #6D28D9;
-    border-radius:10px;
-    
-}
-.dashboard-container .dashboard-schedule h3{
-    margin:10px 0;
-    font-size:2.1rem;
-    padding:0px;
-
-}
-.dashboard-schedule-content p{
-    color:#6b7280;
-    font-size:1rem;
-    padding:10px 20px;
-    margin:10px 0px;
-}
-.dashboard-title{
-    margin:10px 20px;
-    font-size:2.1rem;
-    padding-bottom: 10px;
-}
-.AI-feedback{
-    width:100%;
-    min-height:100px;
-    border:2px solid #6D28D9;
-    border-radius:10px;
-    padding:10px 20px;
-}
-/* =========================
-   GOALS PAGE
-========================= */
-
-.goals-container {
-    background-color: #ffffff;
-    padding: 30px;
-    border: 2px solid #6D28D9;
-    border-radius: 15px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-
     display: flex;
     flex-direction: column;
+    gap: 28px;
+}
 
+.dashboard-content h2 {
+    font-size: 1.5rem;
+}
+
+.buttons-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+
+.goals-btn,
+.tasks-btn {
+    display: flex;
+    align-items: center;
+    min-height: 96px;
+    padding: 20px 24px;
+    border-radius: var(--radius-m);
+    font-family: var(--font-display);
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background-color 0.15s ease;
+}
+
+.goals-btn {
+    background-color: var(--violet);
+    color: #ffffff;
+}
+
+.goals-btn:hover {
+    background-color: var(--violet-bright);
+}
+
+.tasks-btn {
+    background-color: var(--surface);
+    color: var(--ink);
+    border: 1px solid var(--line);
+}
+
+.tasks-btn:hover {
+    background-color: var(--violet-tint);
+}
+
+.dashboard-title {
+    font-size: 1.5rem;
+    margin-bottom: -12px;
+}
+
+.dashboard-schedule-content {
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+}
+
+.dashboard-schedule-content p {
+    display: flex;
+    align-items: baseline;
     gap: 20px;
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--line);
+}
+
+.dashboard-schedule-content p:last-child {
+    border-bottom: 0;
+}
+
+.dashboard-schedule-content .time {
+    min-width: 3.6rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--violet);
+}
+
+.AI-feedback {
+    padding: 18px 24px;
+    background-color: var(--violet-tint);
+    border-left: 6px solid var(--mark);
+    border-radius: 0 var(--radius-m) var(--radius-m) 0;
+}
+
+.AI-feedback span {
+    color: var(--muted);
+}
+
+.dashboard-content > p {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    color: var(--muted);
 }
 
 
-/* =========================
-   GOALS HEADER
-========================= */
+/* =====================================================
+   8. GOALS
+===================================================== */
 
-.goals-header {
-    padding: 10px 20px;
-    color: #6D28D9;
+.goals-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    max-width: 860px;
 }
 
 .goals-header h2 {
-    font-size: 2rem;
-    font-weight: 700;
-    margin-bottom: 10px;
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 8px;
 }
 
 .goals-header p {
-    color: #6b7280;
+    color: var(--muted);
 }
-
-
-/* =========================
-   GOALS CONTENT
-========================= */
 
 .goals-content {
     display: flex;
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
 }
-
-
-/* =========================
-   GOAL CARD
-========================= */
 
 .goal-card {
-    padding: 20px;
-
-    background-color: #F5F3FF;
-
-    border: 1px solid #E5E7EB;
-    border-radius: 10px;
-
-    transition: 0.3s ease;
-}
-
-.goal-card:hover {
-    border-color: #6D28D9;
-    transform: translateY(-2px);
+    display: grid;
+    gap: 10px;
+    padding: 22px 24px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
 }
 
 .goal-card h3 {
-    font-size: 1.2rem;
-    margin-bottom: 10px;
+    font-size: 1.25rem;
 }
 
 .goal-card p {
-    color: #6b7280;
+    color: var(--muted);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
 }
-
-
-/* =========================
-   ADD GOAL BUTTON
-========================= */
 
 .add-goal-btn {
     align-self: flex-start;
-
-    background-color: #6D28D9;
-    color: #ffffff;
-
-    border: none;
-    border-radius: 5px;
-
-    padding: 10px 20px;
-
-    cursor: pointer;
-
-    transition: 0.3s ease;
-}
-
-.add-goal-btn:hover {
-    background-color: #7C3AED;
+    margin-top: 6px;
 }
 
 
-/* =========================
-   MOBILE
-========================= */
-
-@media screen and (max-width: 768px) {
-
-    .goals-container {
-        padding: 20px;
-    }
-
-    .goals-header {
-        padding: 10px;
-    }
-
-    .goals-header h2 {
-        font-size: 1.7rem;
-    }
-
-    .goal-card {
-        padding: 15px;
-    }
-
-}
-/* =========================
-   MOBILE / TABLET
-========================= */
-
-@media screen and (max-width: 768px) {
-
-    /* SIDEBAR */
-    .sidebar {
-        width: 200px;
-        min-height: 100vh;
-    }
-
-    /* MAIN CONTENT */
-    .main-content {
-        width: 100%;
-        padding: 25px 20px;
-    }
-
-    /* DASHBOARD HEADER */
-    .dashboard-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-        margin-bottom: 30px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 1.8rem;
-    }
-
-    /* PROFILE */
-    .profile-area {
-        width: 100%;
-        justify-content: flex-end;
-    }
-
-    /* DASHBOARD BOX */
-    .dashboard-content {
-        width: 100%;
-        padding: 25px 20px;
-    }
-
-    /* BUTTONS */
-    .buttons-container {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    .goals-btn,
-    .tasks-btn {
-        flex: 1;
-        min-width: 150px;
-    }
-
-    /* SCHEDULE */
-    .dashboard-schedule-content {
-        width: 100%;
-        padding: 15px;
-    }
-
-    .dashboard-schedule-content p {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px;
-    }
-
-    /* AI INSIGHT */
-    .AI-feedback {
-        width: 100%;
-        margin-top: 20px;
-    }
-}
-
-
-/* =========================
-   SMALL PHONES
-========================= */
-
-@media screen and (max-width: 480px) {
-
-    .main-content {
-        padding: 20px 15px;
-    }
-
-    .dashboard-content {
-        padding: 20px 15px;
-    }
-
-    .dashboard-header h1 {
-        font-size: 1.6rem;
-    }
-
-    .profile-area {
-        justify-content: flex-start;
-    }
-
-    .buttons-container {
-        flex-direction: column;
-    }
-
-    .goals-btn,
-    .tasks-btn {
-        width: 100%;
-    }
-
-    .dashboard-schedule-content p {
-        flex-direction: column;
-        gap: 5px;
-    }
-
-}
-/*=============================
-Task Page
-==============================*/
+/* =====================================================
+   9. TASKS (My Day)
+===================================================== */
 
 .task-container {
-    background-color: #f9fafb;
-    padding: 40px;
-    min-height: 100vh;
+    max-width: 860px;
 }
 
 .task-content {
-    width: 100%;
-    max-width: 1100px;
-    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
 }
-
-
-/*=============================
-Task Header
-==============================*/
 
 .task-header {
     display: flex;
+    flex-wrap: wrap;
     justify-content: space-between;
-    align-items: center;
-    gap:5rem;
+    align-items: flex-end;
+    gap: 16px 32px;
 }
 
 .task-header h1 {
-    color: #6b7280;
-    font-size: 2rem;
-    font-weight: bold;
-    margin-bottom: 5px;
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
 }
 
 .task-header p {
-    color: #6b7280;
-    margin: 0;
+    color: var(--muted);
 }
 
 .Date {
-    color: #6b7280;
-    font-size: 0.9rem;
+    padding: 0.35rem 0.9rem;
+    border-radius: 999px;
+    background-color: var(--violet-tint);
+    font-weight: 600;
+    white-space: nowrap;
 }
 
-
-/*=============================
-Progress Section
-==============================*/
-
 .progression-section {
-    background-color: #ffffff;
-    padding: 20px;
-    margin-top: 30px;
-
-    border-radius: 15px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    padding: 20px 22px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
 }
 
 .progress-info {
     display: flex;
     justify-content: space-between;
-    align-items: center;
-
-    margin-bottom: 10px;
+    gap: 16px;
+    margin-bottom: 12px;
+    font-weight: 600;
 }
 
-.progress-bar {
-    width: 100%;
-    height: 10px;
-
-    background-color: #e5e7eb;
-    border-radius: 10px;
-    overflow: hidden;
+.progress-info span:last-child {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
 }
-
-.progress-fill {
-    width: 50%;
-    height: 100%;
-
-    background-color: #7c3aed;
-    border-radius: 10px;
-
-    transition: width 0.3s ease;
-}
-
-
-/*=============================
-Task Heading
-==============================*/
 
 .task-heading {
     display: flex;
     justify-content: space-between;
     align-items: center;
-
-    margin-top: 30px;
-    margin-bottom: 15px;
+    gap: 16px;
+    margin-bottom: -8px;
 }
 
 .task-heading h2 {
-    color: #374151;
-    font-size: 1.4rem;
-    margin: 0;
+    font-size: 1.5rem;
 }
 
+/* Add-task form */
 
-/*=============================
-Add Task Button
-==============================*/
+.form-container {
+    display: grid;
+    gap: 16px;
+    padding: 22px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+}
 
-.add-task {
-    background-color: #7c3aed;
-    color: #ffffff;
+.form-container .field {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
 
-    border: none;
-    border-radius: 8px;
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
 
-    padding: 10px 18px;
-
-    font-size: 0.95rem;
+.form-container label,
+.daily-review label,
+.study-notes label {
+    font-size: 0.92rem;
     font-weight: 600;
-
-    cursor: pointer;
-
-    transition: 0.3s ease;
 }
 
-.add-task:hover {
-    background-color: #6d28d9;
-    transform: translateY(-1px);
+.form-container input[type="text"],
+.form-container input[type="date"],
+.form-container input[type="time"],
+.form-container textarea,
+.daily-review textarea,
+.study-notes textarea,
+.timer-custom input {
+    width: 100%;
+    padding: 0.65rem 0.8rem;
+    background-color: #ffffff;
+    border: 1px solid var(--field-border);
+    border-radius: var(--radius-s);
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
+.form-container textarea,
+.daily-review textarea,
+.study-notes textarea {
+    min-height: 100px;
+    resize: vertical;
+}
 
-/*=============================
-Task List
-==============================*/
+.form-container input:focus,
+.form-container textarea:focus,
+.daily-review textarea:focus,
+.study-notes textarea:focus {
+    outline: none;
+    border-color: var(--violet-bright);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.2);
+}
+
+/* Task list */
 
 .task-list {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 10px;
 }
-
-
-/*=============================
-Individual Task
-==============================*/
 
 .task-item {
     display: flex;
-    align-items: space-between;
-    align-items:center;
-    gap: 20px;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 20px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+}
+.delete-btn{
+    width: 85px;
+    height: 30px;
+    font-size: 12px;
+    font-weight:500;
+    padding: 6px 10px;
+    border-radius: 6px ;
+    border-radius:1px solid var(--muted);
+    display:block;
+    margin-left: auto;
+    background-color: var(--violet);
+    color:#ffffff;
 
-    padding: 20px;
-
-    background-color: #f9fafb;
-    border: 1px solid #e537eb;
-    border-radius:12px;
-    transition: 0.3s ease;
+}
+.btn-delete{
+    background-color: var(--violet-bright);
 }
 
-.task-item:hover {
-    background-color: #f5f3ff;
+.task-status {
+    order: -1;
+    display: flex;
 }
 
 .task-info {
-    display:flex;
-    flex-direction:column;
-    gap:8px;
-    flex:1;
-
-
-}
-.task-info h3{
-    color: #1f2937;
-    margin:0;
-    font-size:18px;
-
-
-
-}
-.task-info p
-{
-    color:#6b7280;
-    margin:0;
-    font-size:14px;
-}
-.task-info .task-due{
-    
-    color: #7c3aed;
-    font-weight: 600
+    flex: 1;
+    min-width: 0;
+    display: grid;
+    gap: 4px;
 }
 
-/*=============================
-Checkbox
-==============================*/
-
-.task-status {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    white-space: nowrap;
+.task-info h3 {
+    justify-self: start;
+    font-size: 1.1rem;
 }
+
+.task-info p {
+    color: var(--muted);
+    font-size: 0.92rem;
+}
+
+/* Checkbox: ink square that fills with highlighter yellow */
 .task-status input[type="checkbox"] {
-    width: 18px;
-    height: 18px;
-    accent-color: #7c3aed;
+    appearance: none;
+    -webkit-appearance: none;
+    flex: none;
+    display: grid;
+    place-content: center;
+    width: 26px;
+    height: 26px;
+    margin: 0;
+    background-color: #ffffff;
+    border: 2px solid var(--ink);
+    border-radius: 7px;
     cursor: pointer;
 }
 
+.task-status input[type="checkbox"]::after {
+    content: "";
+    width: 12px;
+    height: 6px;
+    border-left: 3px solid var(--ink);
+    border-bottom: 3px solid var(--ink);
+    transform: rotate(-45deg) translate(1px, -1px);
+    opacity: 0;
+}
 
-/*=============================
-Task Text
-==============================*/
+.task-status input[type="checkbox"]:checked {
+    background-color: var(--mark);
+}
 
-.task_status  label{
-    color:
-    font-size 14px;
-    cursor:pointer;
+.task-status input[type="checkbox"]:checked::after {
+    opacity: 1;
+}
+
+/* Done tasks get a highlighter stroke through the title */
+.task-item:has(input:checked) .task-info h3 {
+    background: linear-gradient(transparent 58%, var(--mark) 58%, var(--mark) 92%, transparent 92%);
+}
+
+.empty-state {
+    padding: 28px 20px;
+    border: 2px dashed var(--field-border);
+    border-radius: var(--radius-m);
+    color: var(--muted);
+    text-align: center;
+}
+
+/* Daily review + study notes */
+
+.daily-review,
+.study-notes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 22px;
+    background-color: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-m);
+}
+
+.daily-review h2,
+.study-notes h2 {
+    font-size: 1.5rem;
+}
+
+.daily-review label,
+.study-notes label {
+    color: var(--muted);
 }
 
 
-/*=============================
-Daily Review
-==============================*/
+/* =====================================================
+   10. STUDY
+===================================================== */
 
-.daily-review {
-    background-color: #ffffff;
-
-    padding: 20px;
-
-    margin-top: 30px;
-
-    border-radius: 15px;
-
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+.study-container {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
 }
 
-.daily-review h2 {
-    color: #374151;
-    font-size: 1.4rem;
-
-    margin-bottom: 15px;
+.study-header h1 {
+    font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+    letter-spacing: -0.03em;
+    margin-bottom: 6px;
 }
 
-.daily-review label {
-    display: block;
-
-    color: #6b7280;
-    font-size: 0.95rem;
-
-    margin-bottom: 8px;
+.study-header p {
+    color: var(--muted);
 }
 
-.daily-review textarea {
+.study-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 24px;
+    align-items: start;
+}
+
+.timer-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 32px 24px;
+    background-color: var(--ink);
+    color: #ffffff;
+    border-radius: var(--radius-l);
+}
+
+.timer-presets {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+}
+
+.timer-presets button {
+    padding: 0.45rem 0.95rem;
+    background: transparent;
+    color: #d7d2f2;
+    border: 1.5px solid #7c75ad;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 0.92rem;
+}
+
+.timer-presets button:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+}
+
+.timer-presets button[aria-pressed="true"] {
+    background-color: var(--mark);
+    border-color: var(--mark);
+    color: var(--ink);
+}
+
+.timer-ring {
+    position: relative;
+    width: min(100%, 260px);
+    aspect-ratio: 1;
+}
+
+.timer-ring svg {
     width: 100%;
-    min-height: 120px;
+    height: 100%;
+    transform: rotate(-90deg);
+}
 
-    padding: 12px;
+.timer-ring circle {
+    fill: none;
+    stroke-width: 12;
+}
 
-    border: 1px solid #e5e7eb;
-    border-radius: 10px;
+.ring-track {
+    stroke: rgba(255, 255, 255, 0.14);
+}
 
-    font-family: inherit;
-    font-size: 0.95rem;
+.ring-progress {
+    stroke: var(--mark);
+    stroke-linecap: round;
+    transition: stroke-dashoffset 0.25s linear;
+}
 
-    resize: vertical;
+.timer-display {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    font-family: var(--font-display);
+    font-size: 3.4rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
 
+.timer-actions {
+    display: flex;
+    gap: 12px;
+}
+
+.timer-start,
+.timer-reset {
+    min-width: 110px;
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--radius-s);
+    font-weight: 700;
+}
+
+.timer-start {
+    background-color: var(--mark);
+    color: var(--ink);
+    border: 2px solid var(--mark);
+}
+
+.timer-start:hover {
+    background-color: #fff0a0;
+}
+
+.timer-reset {
+    background: transparent;
+    color: #ffffff;
+    border: 2px solid #7c75ad;
+}
+
+.timer-reset:hover {
+    border-color: #ffffff;
+}
+
+.timer-custom {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #d7d2f2;
+    font-size: 0.92rem;
+}
+
+.timer-custom input {
+    width: 90px;
+    background-color: transparent;
+    border-color: #7c75ad;
+    color: #ffffff;
+}
+
+.timer-custom input::placeholder {
+    color: #a39cd0;
+}
+
+.timer-custom input:focus {
     outline: none;
-
-    transition: 0.3s ease;
-}
-
-.daily-review textarea:focus {
-    border-color: #7c3aed;
-    box-shadow: 0 0 0 3px #f5f3ff;
+    border-color: var(--mark);
 }
 
 
-/*=============================
-Responsive Design
-==============================*/
+/* -------------------------
+   11. TOAST (small message, created by script.js)
+------------------------- */
 
-@media (max-width: 768px) {
+.toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    z-index: 300;
+    max-width: calc(100vw - 32px);
+    padding: 0.8rem 1.2rem;
+    background-color: var(--ink);
+    color: #ffffff;
+    border-radius: var(--radius-s);
+    transform: translateX(-50%);
+}
 
-    .task-container {
-        padding: 25px;
-    }
 
-    .task-header {
+/* =====================================================
+   12. RESPONSIVE
+===================================================== */
+
+@media (max-width: 900px) {
+
+    /* Landing */
+      .nav-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        z-index: 20;
         flex-direction: column;
-        align-items: flex-start;
+        align-items: stretch;
         gap: 8px;
+        padding: 16px 20px 20px;
+        background-color: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 0 0 var(--radius-m) var(--radius-m);
     }
 
-    .Date {
-        align-self: flex-end;
+    .nav-menu.active {
+        display: flex;
     }
 
-    .task-heading {
+    .navlinks {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+    }
+
+    .navlinks a {
+        display: block;
+        padding: 0.8rem 0.4rem;
+    }
+
+    .create-account {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+        margin-top: 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+    }
+
+    .create-account a {
+        text-align: center;
+    }
+
+    .create-btn {
+        padding: 0.8rem 1.1rem;
+    }
+
+    .Hamburger {
+        display: block;
+    }
+
+    .hero-section {
+        grid-template-columns: 1fr;
+    }
+
+    .dashboard-img {
+        max-width: 100%;
+    }
+
+    /* App shell: sidebar becomes a slide-in menu */
+    .menu-toggle {
+        position: fixed;
+        top: 14px;
+        left: 14px;
+        z-index: 120;
+        display: block;
+        width: 44px;
+        height: 44px;
+        background-color: var(--ink);
+        color: #ffffff;
+        border: 0;
+        border-radius: var(--radius-s);
+        font-size: 1.3rem;
+        line-height: 1;
+    }
+
+    .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 110;
+        width: min(280px, 85vw);
+        transform: translateX(-100%);
+        transition: transform 0.25s ease;
+    }
+
+    .nav-open .sidebar {
+        transform: none;
+    }
+
+    .scrim {
+        position: fixed;
+        inset: 0;
+        z-index: 100;
+        background-color: rgba(29, 24, 64, 0.5);
+    }
+
+    .nav-open .scrim {
+        display: block;
+    }
+
+    .main-content {
+        padding-top: 80px;
+    }
+
+    .study-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .dashboard-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 12px;
     }
 
-    .add-task {
+    .form-row {
+        grid-template-columns: 1fr;
+    }
+
+    .buttons .get-started-btn,
+    .buttons .learn-more-btn {
         width: 100%;
     }
 
+    .dashboard-schedule-content p {
+        gap: 12px;
+        padding: 14px 18px;
+    }
+
+    .task-heading {
+        flex-wrap: wrap;
+    }
+
+    .dashboard-img {
+        padding: 24px;
+        box-shadow: 6px 6px 0 var(--violet);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
 }

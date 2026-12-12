@@ -1,11 +1,62 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Page</title>
-</head>
-<body>
-    
-</body>
-</html>
+{% extends "layout.html" %}
+
+{% block title %}Study Page{% endblock %}
+
+{% block content %}
+
+<section class="study-container">
+
+    <div class="study-header">
+        <h1>Study</h1>
+        <p>Plan your sessions and stay focused.</p>
+    </div>
+
+    <div class="study-grid">
+
+        <!-- Focus timer (Pomodoro presets or a custom length) -->
+        <div class="timer-panel">
+
+            <div class="timer-presets" role="group" aria-label="Session length">
+                <button type="button" data-minutes="25" aria-pressed="true">Focus (25 min)</button>
+                <button type="button" data-minutes="5" aria-pressed="false">Short break (5 min)</button>
+                <button type="button" data-minutes="15" aria-pressed="false">Long break (15 min)</button>
+            </div>
+
+            <div class="timer-ring">
+                <svg viewBox="0 0 200 200" aria-hidden="true">
+                    <circle class="ring-track" cx="100" cy="100" r="90"></circle>
+                    <circle class="ring-progress" id="timer-ring" cx="100" cy="100" r="90"></circle>
+                </svg>
+                <div class="timer-display" id="timer-display" role="timer">25:00</div>
+            </div>
+
+            <div class="timer-actions">
+                <button type="button" class="timer-start" id="timer-start">Start</button>
+                <button type="button" class="timer-reset" id="timer-reset">Reset</button>
+            </div>
+
+            <label class="timer-custom" for="custom-minutes">
+                Custom (minutes)
+                <input type="number" id="custom-minutes" min="1" max="180" placeholder="25">
+            </label>
+
+        </div>
+
+
+        <!-- Notes -->
+        <div class="study-notes">
+
+            <h2>Session notes</h2>
+
+            <label for="study-notes">What did you study, and what needs more work?</label>
+
+            <textarea id="study-notes"
+                placeholder="Write a few notes about this session..."></textarea>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

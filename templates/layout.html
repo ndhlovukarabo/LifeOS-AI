@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}LifeOS{% endblock %}</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Figtree:wght@400;500;600;700&display=swap"
+          rel="stylesheet">
+
+    <!-- Your CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body class="app">
+
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <!-- Mobile menu button (only visible on small screens) -->
+    <button type="button" class="menu-toggle" id="menu-toggle"
+            aria-label="Open menu" aria-expanded="false" aria-controls="sidebar">
+        ☰
+    </button>
+    <div class="scrim" id="scrim"></div>
+
+    <div class="dashboard-container">
+
+        <!-- =========================
+             SIDEBAR
+             The active link is chosen automatically from the page address.
+        ========================== -->
+
+        {% set path = request.path | lower %}
+
+        <aside class="sidebar" id="sidebar">
+
+            <div class="sidebar-logo">
+                LifeOS
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Main">
+
+                <a href="/dashboard" class="{{ 'active' if path == '/dashboard' }}"
+                   {% if path == '/dashboard' %}aria-current="page"{% endif %}>
+                    🏠 Dashboard
+                </a>
+
+                <a href="/Task" class="{{ 'active' if path == '/task' }}"
+                   {% if path == '/task' %}aria-current="page"{% endif %}>
+                    📅 My Day
+                </a>
+
+                <a href="/goals" class="{{ 'active' if path == '/goals' }}"
+                   {% if path == '/goals' %}aria-current="page"{% endif %}>
+                    🎯 Goals
+                </a>
+
+                <a href="/study" class="{{ 'active' if path == '/study' }}"
+                   {% if path == '/study' %}aria-current="page"{% endif %}>
+                    📚 Study
+                </a>
+
+                <a href="#">
+                    📁 Projects
+                </a>
+
+                <a href="#">
+                    📊 Progress
+                </a>
+
+                <a href="#">
+                    🤖 AI Agent
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <a href="#">
+                    ⚙ Settings
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- =========================
+             MAIN CONTENT (each page fills this block)
+        ========================== -->
+
+        <main class="main-content" id="main">
+            {% block content %}{% endblock %}
+        </main>
+
+    </div>
+
+    <!-- JavaScript -->
+    <script src="{{ url_for('static', filename='js/script.js') }}" defer></script>
+
+</body>
+
+</html>

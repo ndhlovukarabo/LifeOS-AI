@@ -1,84 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout.html" %}
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+{% block title %}Goals Section{% endblock %}
 
-    <title>Goals Section</title>
-
-    <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-          crossorigin="anonymous">
-
-    <!-- Your CSS -->
-    <link rel="stylesheet" href="/static/css/style.css">
-</head>
-
-<body>
-
-    <div class="dashboard-container">
-
-        <!-- SIDEBAR -->
-
-        <aside class="sidebar">
-
-            <div class="sidebar-logo">
-                LifeOS
-            </div>
-
-            <nav class="sidebar-nav">
-
-                <a href="#">
-                    🏠 Dashboard
-                </a>
-
-                <a href="#">
-                    📅 My Day
-                </a>
-
-                <a href="#" class="active">
-                    🎯 Goals
-                </a>
-
-                <a href="#">
-                    📚 Study
-                </a>
-
-                <a href="#">
-                    📁 Projects
-                </a>
-
-                <a href="#">
-                    📊 Progress
-                </a>
-
-                <a href="#">
-                    🤖 AI Agent
-                </a>
-
-            </nav>
-
-            <div class="sidebar-bottom">
-
-                <a href="#">
-                    ⚙ Settings
-                </a>
-
-            </div>
-
-        </aside>
-
-
-        <!-- MAIN CONTENT -->
-
-        <main class="main-content">
+{% block content %}
 
             <section class="goals-container">
 
@@ -93,19 +17,22 @@
                     <div class="goal-card">
                         <h3>🎯 Learn Python</h3>
                         <p>Progress: 70%</p>
+                        <div class="progress-bar" style="--value: 70%"><div class="progress-fill"></div></div>
                     </div>
 
                     <div class="goal-card">
                         <h3>💻 Build LifeOS</h3>
                         <p>Progress: 50%</p>
+                        <div class="progress-bar" style="--value: 50%"><div class="progress-fill"></div></div>
                     </div>
 
                     <div class="goal-card">
                         <h3>🇨🇳 Learn Mandarin</h3>
                         <p>Progress: 60%</p>
+                        <div class="progress-bar" style="--value: 60%"><div class="progress-fill"></div></div>
                     </div>
 
-                    <button class="add-goal-btn">
+                    <button type="button" class="add-goal-btn">
                         + Add New Goal
                     </button>
 
@@ -113,9 +40,4 @@
 
             </section>
 
-        </main>
-
-    </div>
-
-</body>
-</html>
+{% endblock %}

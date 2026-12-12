@@ -1,101 +1,8 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "layout.html" %}
 
-<head>
-    <meta charset="UTF-8">
+{% block title %}LifeOS Dashboard{% endblock %}
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
-
-
-    <title>LifeOS Dashboard</title>
-       <!-- Font Awesome -->
-    <link rel="stylesheet"
-          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.0/css/all.min.css">
-
-    <!-- Bootstrap -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-          rel="stylesheet"
-          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-          crossorigin="anonymous">
-
-    <!-- Your CSS -->
-    <link rel="stylesheet" href="/static/css/style.css">
-<!-- 
-    <link rel="stylesheet"
-          href="/static/css/dashboard.css"> -->
-</head>
-
-<body>
-
-    <!-- =========================
-         DASHBOARD CONTAINER
-    ========================== -->
-
-    <div class="dashboard-container">
-
-
-        <!-- =========================
-             SIDEBAR
-        ========================== -->
-
-        <aside class="sidebar">
-
-            <div class="sidebar-logo">
-                LifeOS
-            </div>
-
-
-            <nav class="sidebar-nav">
-
-                <a href="#" class="active">
-                    🏠 Dashboard
-                </a>
-
-                <a href="#">
-                    📅 My Day
-                </a>
-
-                <a href="#">
-                    🎯 Goals
-                </a>
-
-                <a href="#">
-                    📚 Study
-                </a>
-
-                <a href="#">
-                    📁 Projects
-                </a>
-
-                <a href="#">
-                    📊 Progress
-                </a>
-
-                <a href="#">
-                    🤖 AI Agent
-                </a>
-
-            </nav>
-
-
-            <div class="sidebar-bottom">
-
-                <a href="#">
-                    ⚙ Settings
-                </a>
-
-            </div>
-
-        </aside>
-
-
-        <!-- =========================
-             MAIN CONTENT
-        ========================== -->
-
-        <main class="main-content">
-
+{% block content %}
 
             <!-- Dashboard Header -->
 
@@ -138,36 +45,32 @@
                 <h2>
                     Your Dashboard
                 </h2>
-                <div class="buttons-container">
-                <button  class="goals-btn">🎯 Goals Achieved</button>
-                <button  class="tasks-btn"> ✔ Tasks Completed</button>
-                </div>
-                <h3  class="dashboard-title">
-                    Today's Schedule
-                  </h3>
-                 <div class="dashboard-schedule-content">
-                <p>09:00 <span> 🐍   Study Python</span> </p>
-                <p>11:00 <span> 📐   Mathematics</span> </p>
-                <p>14:00 <span> 💻   Project</span> </p>
-                 </div>
-                 <div class="AI-feedback">
-                  <p>  🤖 AI insight  
-                    <br>
-                    <span> You are making progress today, Keep going</span>  </p> 
 
-                 </div>
-                 <p>
+                <div class="buttons-container">
+                    <a href="/goals" class="goals-btn">🎯 Goals Achieved</a>
+                    <a href="/Task" class="tasks-btn"> ✔ Tasks Completed</a>
+                </div>
+
+                <h3 class="dashboard-title">
+                    Today's Schedule
+                </h3>
+
+                <div class="dashboard-schedule-content">
+                    <p><span class="time">09:00</span> <span> 🐍   Study Python</span> </p>
+                    <p><span class="time">11:00</span> <span> 📐   Mathematics</span> </p>
+                    <p><span class="time">14:00</span> <span> 💻   Project</span> </p>
+                </div>
+
+                <div class="AI-feedback">
+                    <p>  🤖 AI insight
+                        <br>
+                        <span> You are making progress today, Keep going</span>  </p>
+                </div>
+
+                <p>
                     Stay focused. Stay consistent. Keep moving forward.
                 </p>
 
             </section>
 
-
-        </main>
-
-    </div>
-
-
-</body>
-
-</html>
+{% endblock %}
